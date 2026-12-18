@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLASH · SET 2 | English Office</title>
+<style>
+:root{--ink:#18212f;--muted:#778295;--line:#e7ebf0;--soft:#f5f7fa;--green:#16845b;--green-soft:#eaf6f0;--red:#d62828}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fa;color:var(--ink);font-family:Inter,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{width:min(920px,calc(100% - 36px));margin:28px auto 0;display:flex;align-items:center;gap:14px}
+.brand{font-size:clamp(22px,4vw,30px);font-weight:850;letter-spacing:-1.2px}
+.subtitle{font-size:12px;color:var(--muted);margin-top:3px}
+.spacer{flex:1}
+button{font:inherit;cursor:pointer}
+.bank-btn{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 14px;font-weight:700;color:var(--ink)}
+.bank-btn:hover,.secondary:hover{background:#f0f3f6}
+main{width:min(680px,calc(100% - 36px));margin:42px auto 30px;flex:1;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em;margin-bottom:12px}
+.track{height:5px;background:#e9edf1;border-radius:9px;overflow:hidden;margin-bottom:26px}
+.fill{height:100%;width:0;background:var(--green);transition:width .25s}
+.card{min-height:280px;background:white;border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 40px rgba(27,39,54,.055);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 24px;transition:opacity .18s,transform .18s}
+.face-label{font-size:12px;letter-spacing:.13em;font-weight:800;color:var(--muted);margin-bottom:22px}
+.word{font-size:clamp(32px,7vw,54px);font-weight:850;letter-spacing:-1.8px;line-height:1.15;overflow-wrap:anywhere}
+.card.back .face-label{color:var(--green)}
+.card.back .word{color:var(--red)}
+.hint{color:#a0a9b5;font-size:12px;margin-top:24px}
+.controls{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;min-height:46px}
+.primary,.secondary{border-radius:12px;padding:12px 22px;font-weight:750;border:1px solid var(--line)}
+.primary{background:var(--ink);color:white;border-color:var(--ink);min-width:150px}
+.primary:hover{background:#2b394d}
+.secondary{background:white;color:var(--ink)}
+.secondary:disabled{opacity:.35;cursor:default}
+.note{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+footer{border-top:1px solid var(--line);padding:18px 16px 22px;text-align:center;color:#8993a1;font-size:12px;letter-spacing:.02em}
+footer strong{color:#4d5969}
+footer a{color:inherit;text-decoration:none}
+.overlay{position:fixed;inset:0;background:rgba(16,24,36,.42);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.overlay.show{display:flex}
+.panel{background:white;border-radius:20px;width:min(560px,100%);max-height:85vh;overflow:auto;padding:22px;box-shadow:0 20px 70px rgba(0,0,0,.18)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.panel h2{margin:0;font-size:20px}
+.close{border:0;background:var(--soft);border-radius:9px;width:36px;height:36px;font-size:20px}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tab{flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;font-weight:700}
+.tab.active{background:var(--green-soft);border-color:#b8dfca;color:var(--green)}
+.word-list{display:grid;gap:0}
+.word-row{display:grid;grid-template-columns:30px 1fr 1fr;gap:10px;padding:11px 2px;border-bottom:1px solid #eef1f4;font-size:13px}
+.word-row span:first-child{color:#9aa3af}
+.word-row span:last-child{font-weight:700;color:var(--red)}
+.game-pick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 22px}.game-pick button{min-width:145px;padding:13px 18px;border:1px solid var(--line);border-radius:13px;background:#fff;font-weight:800}.game-pick button.active{background:var(--green-soft);border-color:#9acfb2;color:var(--green)}.overall-home{margin:20px auto 0;padding:12px;border-radius:12px;background:#f5f7fa;color:#536174;font-size:13px;max-width:460px;line-height:1.5}.home{text-align:center;background:white;border:1px solid var(--line);border-radius:24px;padding:38px 24px;box-shadow:0 12px 40px rgba(27,39,54,.045)}
+.home h1{font-size:clamp(28px,6vw,42px);margin:0 0 10px;letter-spacing:-1.4px}.home p{color:var(--muted);line-height:1.6;margin:0 auto 26px;max-width:440px}.home-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.home-actions button{min-width:190px}.history-note{display:none;margin:18px auto 0;padding:12px 14px;max-width:440px;border-radius:12px;background:#eef6f1;color:#236447;font-size:13px;line-height:1.5}.history-note.show{display:block}
+.test-card{min-height:280px;background:white;border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 40px rgba(27,39,54,.055);padding:30px 24px;text-align:center}.test-card .face-label{margin-bottom:16px}.test-prompt{font-size:clamp(18px,2.8vw,22px);font-weight:650;letter-spacing:-.2px;line-height:1.3;margin:16px 0 30px;color:#596579}.choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:auto}.choice{min-height:82px;padding:18px 16px;border:1px solid #dce5ef;background:#edf3fb;border-radius:17px;font-weight:850;font-size:clamp(22px,3.4vw,27px);letter-spacing:.45px;text-transform:uppercase;color:#26374d;box-shadow:0 4px 12px rgba(44,62,80,.045);transition:transform .15s,box-shadow .15s,border-color .15s,background .15s}.choice:nth-child(2n){background:#f5effa;border-color:#e7dcef;color:#49395e}.choice:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 16px rgba(44,62,80,.09);border-color:#b8c8dc;filter:saturate(1.08)}.choice.correct{background:#e4f4eb;border-color:#72bd91;color:#17643e;box-shadow:0 0 0 2px rgba(69,160,105,.09)}.choice.wrong{background:#fce9e9;border-color:#e5a0a0;color:#a92c36;box-shadow:0 0 0 2px rgba(214,40,40,.07)}.choice:disabled{cursor:default;opacity:1}.explanation{display:none;text-align:left;max-width:520px;margin:20px auto 0;padding:16px 18px;border-radius:14px;background:#f5f7fa;line-height:1.55}.explanation.show{display:block}.explanation strong{color:var(--green)}
+.finish{display:none;text-align:center;background:white;border:1px solid var(--line);border-radius:22px;padding:38px 24px}
+.finish h2{font-size:30px;margin:0 0 10px}
+.finish p{color:var(--muted);line-height:1.6}.finish-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}.score-line{font-size:clamp(22px,5vw,32px);font-weight:850;color:var(--green);margin:16px 0}
+@media(max-width:520px){header{margin-top:18px}main{margin-top:34px}.card{min-height:250px}.bank-btn{padding:10px;font-size:12px}.word-row{grid-template-columns:24px 1fr 1fr;font-size:12px}.test-card{padding:25px 16px}.test-prompt{font-size:clamp(17px,4.5vw,20px);margin:14px 0 24px}.choices{gap:10px}.choice{min-height:76px;padding:14px 9px;font-size:clamp(19px,5vw,22px);border-radius:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">FLASH <span style="color:var(--red)">· SET 2</span></div><div class="subtitle">Türkçeden İngilizceye</div></div>
+  <div class="spacer"></div>
+  <button class="bank-btn" id="bankBtn">▤ Kelime Hazinem</button>
+</header>
+<main>
+  <section class="home" id="home">
+    <h1>FLASH · SET 2</h1><p>50 yeni kelime. İki ayrı oyun, her oyunda 25 kelime. Öğren, testini çöz ve ilerlemeni takip et.</p>
+    <div class="game-pick"><button id="pickGame1" class="active">GAME 1 · 25 KELİME</button><button id="pickGame2">GAME 2 · 25 KELİME</button></div>
+    <div class="home-actions"><button class="primary" id="learnBtn">KELİMELERİ ÖĞREN</button><button class="secondary" id="testStartBtn">TESTE BAŞLA</button></div><div class="history-note" id="historyNote"></div><div class="overall-home" id="overallHome">Genel ilerleme: Henüz test sonucu yok.</div>
+  </section>
+  <div id="game" style="display:none">
+    <div class="status"><span id="counter">HAZIR</span><span id="round">GAME 1 · 25 KELİME</span></div>
+    <div class="track"><div class="fill" id="progress"></div></div>
+    <section class="card" id="card">
+      <div class="face-label" id="faceLabel">HAZIR MISIN?</div>
+      <div class="word" id="word">FLASH WORDS</div>
+      <div class="hint" id="hint">Başlamak için butona dokun.</div>
+    </section>
+    <div class="controls">
+      <button class="secondary" id="restartBtn" style="display:none">Baştan</button>
+      <button class="primary" id="startBtn">Oyuna Başla</button>
+      <button class="secondary" id="learnTestBtn" style="display:none">TESTE BAŞLA</button>
+      <button class="secondary" id="pauseBtn" style="display:none">Duraklat</button>
+      <button class="secondary" id="endLearnBtn" style="display:none">Oyunu Bitir</button>
+    </div>
+    <div class="note" id="note">Her kelime önce Türkçe, ardından İngilizce gösterilir.</div>
+  </div>
+  <section class="test-card" id="test" style="display:none">
+    <div class="status"><span id="testCounter">SORU 01 / 25</span><span>FLASH · SET 2 TEST</span></div>
+    <div class="track"><div class="fill" id="testProgress"></div></div>
+    <div class="face-label">İNGİLİZCE KARŞILIĞINI SEÇ</div>
+    <div class="test-prompt" id="testPrompt">Önemli ölçüde</div>
+    <div class="choices" id="choices"></div>
+    <div class="explanation" id="explanation"></div>
+    <div class="controls"><button class="secondary" id="testHomeBtn">Ana Sayfa</button><button class="secondary" id="endTestBtn">Testi Bitir</button><button class="primary" id="continueBtn" style="display:none">Sonraki Soru</button></div>
+    <div class="note" id="testNote">Doğru seçeneği işaretle.</div>
+  </section>
+  <section class="finish" id="finish">
+    <h2 id="finishTitle">Tebrikler!</h2>
+    <p id="finishText">50 kelimeyi tamamladın.</p>
+    <div class="score-line" id="overallScore"></div>
+    <div class="finish-actions"><button class="primary" id="againBtn">Yeniden Oyna</button><button class="secondary" id="retryWrongBtn" style="display:none">Yanlışlarımı Tekrar Sor</button><button class="secondary" id="finishHomeBtn">Ana Sayfa</button></div>
+  </section>
+</main>
+<footer><strong>ENGLISH OFFICE</strong> &nbsp;·&nbsp; <a href="https://www.onderhoca.org" target="_blank" rel="noopener">www.onderhoca.org</a> &nbsp;·&nbsp; Instagram: <strong>@englishoffice35</strong></footer>
+
+<div class="overlay" id="overlay">
+  <div class="panel">
+    <div class="panel-head"><h2>Kelime Hazinem</h2><button class="close" id="closeBtn" aria-label="Kapat">×</button></div>
+    <div class="tabs"><button class="tab active" id="tab1">GAME 1 · 25 kelime</button><button class="tab" id="tab2">GAME 2 · 25 kelime</button></div>
+    <div class="word-list" id="wordList"></div>
+  </div>
+</div>
+<script>
+const words = [
+["Ulaşmak, erişmek","Attain"],["Ortadan kaldırmak, yürürlükten kaldırmak","Abolish"],["Olumsuz, zararlı","Adverse"],["Hafifletmek, etkisini azaltmak","Alleviate"],["İleri sürmek, iddia etmek","Assert"],
+["Durdurmak, sona erdirmek","Cease"],["Zorlamak, mecbur bırakmak","Compel"],["Kurallara uymak","Comply with"],["Vermek, sağlamak; danışmak","Confer"],["Kirletmek, bulaştırmak","Contaminate"],
+["Caydırmak, vazgeçirmek","Deter"],["Gözden çıkarmak, elden çıkarmak","Discard"],["Açığa vurmak, ifşa etmek","Disclose"],["Çarpıtmak, gerçeği saptırmak","Distort"],["Dayanmak, katlanmak","Endure"],
+["İçermek, gerektirmek","Entail"],["Desteklemek, gelişmesine yardımcı olmak","Foster"],["Engellemek, aksatmak","Hinder"],["Dayatmak, zorla kabul ettirmek","Impose"],["Çıkarım yapmak","Infer"],
+["Engellemek, baskılamak","Inhibit"],["Şiddetini artırmak","Intensify"],["Müdahale etmek","Intervene"],["Yalıtmak, tecrit etmek","Isolate"],["Ağır basmak, daha önemli olmak","Outweigh"],
+["Kışkırtmak, yol açmak","Provoke"],["Reddetmek","Reject"],["Rahatlatmak, hafifletmek","Relieve"],["Bir duruma sokmak, hâle getirmek","Render"],["Eski hâline getirmek","Restore"],
+["Geri almak, yeniden elde etmek","Retrieve"],["Tersine çevirmek","Reverse"],["Askıya almak, geçici olarak durdurmak","Suspend"],["Tetiklemek, harekete geçirmek","Trigger"],["Temelini zayıflatmak, baltalamak","Undermine"],
+["Karşı koymak, dayanmak","Withstand"],["Vazgeçmek, teslim olmak","Relinquish"],["Geri çekmek, geri almak","Withdraw"],["Kaçınmak, sakınmak","Refrain from"],["İhlal etmek, çiğnemek","Violate"],
+["Hesabını vermek, açıklamak","Account for"],["Yol açmak, meydana getirmek","Bring about"],["İptal etmek","Call off"],["Yürütmek, gerçekleştirmek","Carry out"],["Tesadüfen karşılaşmak","Come across"],
+["Yararlanmak, başvurmak","Draw on"],["Aşamalı olarak kaldırmak","Phase out"],["İhtimal dışı bırakmak","Rule out"],["Kaynaklanmak, ileri gelmek","Stem from"],["Reddetmek, geri çevirmek","Turn down"]
+];
+const $=id=>document.getElementById(id); const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+let gameNumber=1, activeWords=words.slice(0,25), order=[],index=0,showEnglish=false,timer=null,paused=false,started=false;
+let testOrder=[],testIndex=0,score=0,answered=false,testMode='main',advanceTimer=null,missedWords=new Set(),wrongAnswers=new Set(),masteredWords=new Set(),currentQuestion=null;
+const HISTORY_KEY='flashSet2GameProgressV1';
+function readProgress(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'{"games":{}}')}catch(e){return {games:{}}}}
+function writeProgress(data){try{localStorage.setItem(HISTORY_KEY,JSON.stringify(data))}catch(e){}}
+function gameSlice(){return words.slice((gameNumber-1)*25,gameNumber*25)}
+function setGame(n){gameNumber=n;activeWords=gameSlice();$('pickGame1').classList.toggle('active',n===1);$('pickGame2').classList.toggle('active',n===2);$('round').textContent=`SET 2 · GAME ${n}`;$('testCounter').textContent='SORU 01 / 25';renderHistory();}
+function home(){clearTimeout(timer);clearTimeout(advanceTimer);started=false;paused=false;$('home').style.display='block';$('game').style.display='none';$('test').style.display='none';$('finish').style.display='none';renderHistory();}
+function update(){const w=activeWords[order[index]];$('counter').textContent=`KELİME ${String(index+1).padStart(2,'0')} / 25`;$('round').textContent=`SET 2 · GAME ${gameNumber}`;$('progress').style.width=((index+(showEnglish?.5:0))/25*100)+'%';$('faceLabel').textContent=showEnglish?'ENGLISH':'TÜRKÇE';$('word').textContent=w[showEnglish?1:0];$('card').classList.toggle('back',showEnglish);$('hint').textContent='';}
+function schedule(ms){clearTimeout(timer);timer=setTimeout(()=>{if(!showEnglish){showEnglish=true;update();schedule(1500)}else{showEnglish=false;index++;if(index>=25){finishLearn()}else{update();schedule(1500)}}},ms);}
+function begin(){clearTimeout(timer);order=shuffle(activeWords.map((_,i)=>i));index=0;showEnglish=false;paused=false;started=true;$('home').style.display='none';$('finish').style.display='none';$('test').style.display='none';$('game').style.display='block';$('startBtn').style.display='none';$('pauseBtn').style.display='inline-block';$('restartBtn').style.display='inline-block';$('learnTestBtn').style.display='inline-block';$('endLearnBtn').style.display='inline-block';$('note').textContent='';update();schedule(1500);}
+function endLearning(){clearTimeout(timer);started=false;paused=false;$('game').style.display='none';$('finish').style.display='block';$('finishTitle').textContent='Öğrenme Aşaması Sonlandırıldı';$('finishText').textContent=`SET 2 · GAME ${gameNumber}: ${Math.min(index+1,25)} kelimeye kadar ilerledin. İstersen testi şimdi çözebilirsin.`;$('againBtn').textContent='Öğrenmeye Devam Et';$('againBtn').onclick=begin;$('retryWrongBtn').style.display='none';$('overallScore').textContent='';}
+function finishLearn(){$('againBtn').onclick=begin;$('game').style.display='none';$('finish').style.display='block';$('finishTitle').textContent=`SET 2 · GAME ${gameNumber} TAMAMLANDI!`;$('finishText').textContent='25 kelimeyi tamamladın. Şimdi öğrendiklerini test edebilirsin.';$('againBtn').textContent='Kelimeleri Yeniden İzle';$('overallScore').textContent='';}
+function pause(){if(!started)return;if(!paused){clearTimeout(timer);paused=true;$('pauseBtn').textContent='Devam Et';$('hint').textContent='Oyun duraklatıldı.'}else{paused=false;$('pauseBtn').textContent='Duraklat';$('hint').textContent='';schedule(1500)}}
+function openBank(tur=gameNumber){clearTimeout(timer);$('overlay').classList.add('show');renderList(tur);}
+function renderList(tur){$('tab1').classList.toggle('active',tur===1);$('tab2').classList.toggle('active',tur===2);const start=(tur-1)*25;$('wordList').innerHTML=words.slice(start,start+25).map((w,i)=>`<div class="word-row"><span>${i+1}.</span><span>${escapeHtml(w[0])}</span><span>${escapeHtml(w[1])}</span></div>`).join('');}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function sound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;if(kind==='right'){[523,659,784].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,now+i*.11);g.gain.exponentialRampToValueAtTime(.16,now+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,now+i*.11+.22);o.connect(g);g.connect(ctx.destination);o.start(now+i*.11);o.stop(now+i*.11+.24);});}else{const n=ctx.sampleRate*.32,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=b;f.type='highpass';f.frequency.value=900;g.gain.value=.23;src.connect(f);f.connect(g);g.connect(ctx.destination);src.start();src.stop(now+.32);}setTimeout(()=>ctx.close(),1000);}catch(e){}}
+function saveGameResult(){const data=readProgress();data.games=data.games||{};const old=data.games[gameNumber]||{};data.games[gameNumber]={completed:true,lastScore:Math.round(masteredWords.size/25*100),mastered:masteredWords.size,bestScore:Math.max(old.bestScore||0,Math.round(masteredWords.size/25*100)),completedAt:new Date().toISOString()};writeProgress(data);}
+function renderHistory(){const data=readProgress(),g=data.games||{},h=g[gameNumber],el=$('historyNote');if(h&&h.completed){el.textContent=`SET 2 · GAME ${gameNumber} daha önce tamamlandı. Son puanın: ${h.lastScore}/100 · En yüksek puanın: ${h.bestScore}/100.`;el.classList.add('show')}else{el.textContent=`SET 2 · GAME ${gameNumber} henüz tamamlanmadı. Hazır olduğunda başlayabilirsin.`;el.classList.add('show')}const total=(g[1]?.mastered||0)+(g[2]?.mastered||0);$('overallHome').textContent=`SET 2 GENEL İLERLEME: ${total}/50 kelime öğrenildi · ${Math.round(total/50*100)}/100${g[1]&&g[2]?' · İki oyun da tamamlandı!':''}`;}
+function startTest(){clearTimeout(advanceTimer);testMode='main';missedWords.clear();wrongAnswers.clear();masteredWords.clear();testOrder=shuffle(activeWords.map((_,i)=>i)).map(wi=>({wi,retry:0,review:false}));testIndex=0;score=0;$('home').style.display='none';$('game').style.display='none';$('finish').style.display='none';$('test').style.display='block';$('overallScore').textContent='';$('testCounter').parentElement.lastElementChild.textContent=`SET 2 · GAME ${gameNumber} TEST`;$('endTestBtn').style.display='inline-block';showTestQuestion();}
+function startWrongReview(){if(!wrongAnswers.size)return;clearTimeout(advanceTimer);testMode='review';testOrder=shuffle([...wrongAnswers]).map(wi=>({wi,retry:0,review:true}));testIndex=0;score=0;$('finish').style.display='none';$('test').style.display='block';$('endTestBtn').style.display='inline-block';showTestQuestion();}
+function showTestQuestion(){answered=false;currentQuestion=testOrder[testIndex];const wi=currentQuestion.wi,correct=activeWords[wi][1];let wrong=activeWords[Math.floor(Math.random()*activeWords.length)][1];while(wrong===correct)wrong=activeWords[Math.floor(Math.random()*activeWords.length)][1];const opts=shuffle([correct,wrong]);$('testCounter').textContent=`${testMode==='review'?'TEKRAR ':''}SORU ${String(testIndex+1).padStart(2,'0')} / ${testOrder.length}`;$('testProgress').style.width=(testIndex/testOrder.length*100)+'%';$('testPrompt').textContent=activeWords[wi][0];$('explanation').classList.remove('show');$('explanation').innerHTML='';$('continueBtn').style.display='none';$('testNote').textContent='Doğru İngilizce karşılığı seç.';$('choices').innerHTML='';opts.forEach(option=>{const b=document.createElement('button');b.className='choice';b.textContent=option;b.onclick=()=>answer(b,option,correct,wi);$('choices').appendChild(b);});}
+function answer(button,choice,correct,wi){if(answered)return;answered=true;[...$('choices').children].forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct')});if(choice===correct){if(testMode==='main'){if(currentQuestion.retry===0)masteredWords.add(wi);missedWords.delete(wi)}else{missedWords.delete(wi);wrongAnswers.delete(wi)}sound('right');$('testNote').textContent='Harika! Doğru cevap.';clearTimeout(advanceTimer);advanceTimer=setTimeout(nextTest,850)}else{missedWords.add(wi);if(testMode==='main'&&currentQuestion.retry===0)wrongAnswers.add(wi);button.classList.add('wrong');sound('wrong');$('testNote').textContent='Bu kez olmadı. Açıklamayı oku ve devam et.';$('explanation').innerHTML=`<strong>Doğru cevap: ${escapeHtml(correct)}</strong><br>${escapeHtml(activeWords[wi][0])} = ${escapeHtml(correct)}<br><span style="color:#687386">Bu kelime 3 farklı sorudan sonra yeniden karşına çıkacak. Hazır olduğunda devam et.</span>`;$('explanation').classList.add('show');$('continueBtn').style.display='inline-block';if(testMode==='main'&&currentQuestion.retry<2){testOrder.splice(Math.min(testOrder.length,testIndex+4),0,{wi,retry:currentQuestion.retry+1,review:true});}}}
+function nextTest(){clearTimeout(advanceTimer);advanceTimer=null;testIndex++;if(testIndex>=testOrder.length)finishTest();else showTestQuestion();}
+function finishTest(stoppedEarly=false){clearTimeout(advanceTimer);advanceTimer=null;$('test').style.display='none';$('finish').style.display='block';const overall=Math.round(masteredWords.size/25*100);if(testMode==='main')saveGameResult();$('finishTitle').textContent=testMode==='review'?`SET 2 · GAME ${gameNumber} TEKRAR TESTİ TAMAMLANDI`:`SET 2 · GAME ${gameNumber} TESTİ TAMAMLANDI!`;$('finishText').textContent=testMode==='review'?`${testOrder.length} yanlış kelimeyi tekrar çözdün. Hâlâ yanlış olan: ${missedWords.size}. İlk test puanın değişmedi.`:stoppedEarly?`Testi ${testIndex} soru sonunda bitirdin. İlk denemede doğru bildiğin: ${masteredWords.size}/25 kelime.`:`25 kelimeden ${masteredWords.size} tanesini ilk denemede doğru bildin. ${wrongAnswers.size} kelime yanlışlar listene eklendi.`;$('againBtn').textContent='Bu Oyunu Yeniden Çöz';$('againBtn').onclick=startTest;$('overallScore').textContent=`SET 2 · GAME ${gameNumber} SCORE: ${overall} / 100`;$('retryWrongBtn').style.display=wrongAnswers.size?'inline-block':'none';$('retryWrongBtn').textContent=wrongAnswers.size?`Yanlışlarımı Tekrar Çöz (${wrongAnswers.size})`:'Yanlış kalmadı';renderHistory();}
+$('pickGame1').onclick=()=>setGame(1);$('pickGame2').onclick=()=>setGame(2);$('retryWrongBtn').onclick=startWrongReview;$('learnTestBtn').onclick=startTest;$('endLearnBtn').onclick=endLearning;$('endTestBtn').onclick=()=>finishTest(true);$('learnBtn').onclick=begin;$('startBtn').onclick=begin;$('againBtn').onclick=begin;$('restartBtn').onclick=begin;$('pauseBtn').onclick=pause;$('testStartBtn').onclick=startTest;$('continueBtn').onclick=nextTest;$('testHomeBtn').onclick=home;$('finishHomeBtn').onclick=home;
+$('bankBtn').onclick=()=>openBank(gameNumber);$('closeBtn').onclick=()=>{$('overlay').classList.remove('show');if(started&&!paused&&timer===null&&index<25)schedule(1500)};$('tab1').onclick=()=>renderList(1);$('tab2').onclick=()=>renderList(2);$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))$('closeBtn').click()});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('closeBtn').click();if(e.code==='Space'&&started){e.preventDefault();pause()}});setGame(1);
+</script>
+</body>
+</html>
